@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Customer Churn Prediction — Dashboard</title>
+<style>
+:root{
+  --bg:#0f172a;--card:#1e293b;--border:#334155;--text:#e2e8f0;--muted:#94a3b8;
+  --green:#27ae60;--red:#e74c3c;--blue:#2980b9;--orange:#e67e22;--purple:#8e44ad;
+  --accent:#3b82f6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.header h1{font-size:1.15rem;font-weight:700;color:#fff}
+.header p{font-size:0.75rem;color:var(--muted);margin-top:2px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{padding:3px 10px;border-radius:12px;font-size:0.7rem;font-weight:600;color:#fff;background:var(--accent)}
+.badge.g{background:var(--green)} .badge.o{background:var(--orange)} .badge.p{background:var(--purple)}
+
+/* KPI STRIP */
+.kpi-strip{display:flex;gap:10px;padding:10px 28px;background:#162032;border-bottom:1px solid var(--border);overflow-x:auto;flex-shrink:0}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 16px;min-width:130px;flex-shrink:0;text-align:center}
+.kpi-val{font-size:1.4rem;font-weight:700;line-height:1}
+.kpi-label{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+
+/* LAYOUT */
+.body{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:210px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);overflow-y:auto;padding:12px 0}
+.sidebar-section{font-size:0.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;padding:8px 14px 4px}
+.sidebar-btn{display:flex;align-items:center;gap:8px;padding:8px 14px;cursor:pointer;border:none;background:transparent;color:var(--muted);text-align:left;width:100%;font-size:0.78rem;transition:all .15s;border-left:3px solid transparent;line-height:1.3}
+.sidebar-btn:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.sidebar-btn.active{background:rgba(59,130,246,.12);color:#fff;border-left-color:var(--accent)}
+.sidebar-num{background:var(--border);color:var(--muted);font-size:0.65rem;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600}
+.sidebar-btn.active .sidebar-num{background:var(--accent);color:#fff}
+
+/* CONTENT */
+.content{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.slide{display:none;flex-direction:column;flex:1;padding:20px 28px 0;overflow:hidden}
+.slide.active{display:flex}
+
+.slide-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.slide-num{font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.tag{font-size:0.65rem;padding:2px 8px;border-radius:10px;font-weight:600}
+.w2{background:rgba(41,128,185,.25);color:#7fb3d3}
+.w3{background:rgba(39,174,96,.25);color:#7dcea0}
+.w4{background:rgba(231,76,60,.25);color:#f1948a}
+.w5{background:rgba(142,68,173,.25);color:#c39bd3}
+
+.slide-title{font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:3px}
+.slide-desc{font-size:0.82rem;color:var(--muted);margin-bottom:12px}
+
+.slide-img-wrap{flex:1;background:#fff;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);min-height:0}
+.slide-img-wrap img{max-width:100%;max-height:100%;object-fit:contain;padding:6px}
+
+/* NAV */
+.nav-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;background:var(--card);border-top:1px solid var(--border);flex-shrink:0}
+.arrow-btn{background:var(--border);border:none;color:var(--text);cursor:pointer;width:32px;height:32px;border-radius:50%;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.arrow-btn:hover{background:var(--accent)}
+.nav-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:280px}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:all .15s;padding:0}
+.nav-dot.active{background:var(--accent);transform:scale(1.4)}
+
+:root{--red:#ff8a89;--green:#67e5b1;--orange:#ffbb6f;--purple:#c9a2ff;--blue:#81caff;--muted:#b7c5d7}
+.badge{color:#122036;background:#94c7ff}
+body{height:100dvh}
+.slide-desc{line-height:1.5}
+.slide-img-wrap img{cursor:zoom-in}
+@media(max-width:800px){
+ .header{padding:12px 16px}.header h1{font-size:1rem}
+ .badges,.sidebar{display:none}
+ .slide{padding:16px}.slide-meta{flex-wrap:wrap}
+ .kpi-strip{padding:9px 14px}.kpi{min-width:110px;padding:9px}
+ .kpi-val{font-size:1.1rem}.nav-bar{gap:9px}.arrow-btn{width:42px;height:42px}
+ .nav-dots{max-width:54vw;gap:6px}
+}
+@media(max-height:530px){.header,.kpi-strip{display:none}.slide{padding:6px}.slide-meta{display:none}.slide-desc{margin-bottom:4px}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>📊 Customer Churn Prediction Dashboard</h1>
+    <p>Jebran Shafiq &nbsp;·&nbsp; School of Computer Applications &nbsp;·&nbsp; Lovely Professional University</p>
+  </div>
+  <div class="badges">
+    <span class="badge">Python</span>
+    <span class="badge">Pandas</span>
+    <span class="badge g">Scikit-learn</span>
+    <span class="badge o">Seaborn</span>
+    <span class="badge p">K-Means</span>
+  </div>
+</div>
+
+<div class="kpi-strip">
+  <div class="kpi"><div class="kpi-val" style="color:var(--blue)">7,032</div><div class="kpi-label">Customers</div></div>
+  <div class="kpi"><div class="kpi-val" style="color:var(--red)">26.6%</div><div class="kpi-label">Churn Rate</div></div>
+  <div class="kpi"><div class="kpi-val" style="color:var(--orange)">18.0 mo</div><div class="kpi-label">Avg Churned Tenure</div></div>
+  <div class="kpi"><div class="kpi-val" style="color:var(--green)">37.7 mo</div><div class="kpi-label">Avg retained tenure</div></div>
+  <div class="kpi"><div class="kpi-val" style="color:var(--purple)">47.7%</div><div class="kpi-label">Short-tenure churn</div></div>
+  <div class="kpi"><div class="kpi-val" style="color:var(--green)">79.39%</div><div class="kpi-label">Best test accuracy</div></div>
+  <div class="kpi"><div class="kpi-val" style="color:var(--blue)">3</div><div class="kpi-label">K-Means Clusters</div></div>
+  <div class="kpi"><div class="kpi-val" style="color:var(--orange)">13</div><div class="kpi-label">Visualizations</div></div>
+</div>
+
+<div class="body">
+  <div class="sidebar">
+    <div class="sidebar-section">EDA · Visualization</div>
+    <button class="sidebar-btn active" onclick="goTo(0)"><span class="sidebar-num">1</span>Churn Distribution</button>
+<button class="sidebar-btn " onclick="goTo(1)"><span class="sidebar-num">2</span>Tenure Analysis</button>
+<button class="sidebar-btn " onclick="goTo(2)"><span class="sidebar-num">3</span>Charges by Churn</button>
+<button class="sidebar-btn " onclick="goTo(3)"><span class="sidebar-num">4</span>Tenure vs Charges</button>
+<button class="sidebar-btn " onclick="goTo(4)"><span class="sidebar-num">5</span>Contract & Internet Type</button>
+<button class="sidebar-btn " onclick="goTo(5)"><span class="sidebar-num">6</span>Correlation Heatmap</button>
+<button class="sidebar-btn " onclick="goTo(6)"><span class="sidebar-num">7</span>Pairplot</button>
+<button class="sidebar-btn " onclick="goTo(7)"><span class="sidebar-num">8</span>Senior & Payment Method</button>
+<button class="sidebar-btn " onclick="goTo(8)"><span class="sidebar-num">9</span>Confusion Matrix</button>
+<button class="sidebar-btn " onclick="goTo(9)"><span class="sidebar-num">10</span>Feature Importance</button>
+<button class="sidebar-btn " onclick="goTo(10)"><span class="sidebar-num">11</span>K-Means Clustering</button>
+<button class="sidebar-btn " onclick="goTo(11)"><span class="sidebar-num">12</span>Cluster Churn Rate</button>
+<button class="sidebar-btn " onclick="goTo(12)"><span class="sidebar-num">13</span>Model Comparison</button>
+
+  </div>
+  <div class="content">
+
+    <div class="slide active" id="slide-0">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 1 of 13</span>
+          <span class="tag w2">Week 2 — EDA</span>
+        </div>
+        <h2 class="slide-title">Churn Distribution</h2>
+        <p class="slide-desc">1,869 of 7,032 customers left, a churn rate of 26.6%.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig1_churn_distribution.png" alt="Churn Distribution" />
+      </div>
+    </div>
+    <div class="slide " id="slide-1">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 2 of 13</span>
+          <span class="tag w3">Week 3 — Visualization</span>
+        </div>
+        <h2 class="slide-title">Tenure Analysis</h2>
+        <p class="slide-desc">Customers who left averaged 18 months of service. Those who stayed averaged 37.7 months.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig2_tenure_histogram.png" alt="Tenure Analysis" />
+      </div>
+    </div>
+    <div class="slide " id="slide-2">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 3 of 13</span>
+          <span class="tag w3">Week 3 — Visualization</span>
+        </div>
+        <h2 class="slide-title">Charges by Churn</h2>
+        <p class="slide-desc">Average monthly charges were $74.44 for customers who left and $61.31 for those who stayed.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig3_boxplots_charges.png" alt="Charges by Churn" />
+      </div>
+    </div>
+    <div class="slide " id="slide-3">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 4 of 13</span>
+          <span class="tag w3">Week 3 — Visualization</span>
+        </div>
+        <h2 class="slide-title">Tenure vs Charges</h2>
+        <p class="slide-desc">Each point represents one customer. Colour shows whether they left.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig4_scatter_tenure_charges.png" alt="Tenure vs Charges" />
+      </div>
+    </div>
+    <div class="slide " id="slide-4">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 5 of 13</span>
+          <span class="tag w3">Week 3 — Visualization</span>
+        </div>
+        <h2 class="slide-title">Contract & Internet Type</h2>
+        <p class="slide-desc">Compare churn by contract length and internet service.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig5_contract_internet_churn.png" alt="Contract & Internet Type" />
+      </div>
+    </div>
+    <div class="slide " id="slide-5">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 6 of 13</span>
+          <span class="tag w3">Week 3 — Visualization</span>
+        </div>
+        <h2 class="slide-title">Correlation Heatmap</h2>
+        <p class="slide-desc">Churn is negatively correlated with tenure and positively correlated with monthly charges.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig6_correlation_heatmap.png" alt="Correlation Heatmap" />
+      </div>
+    </div>
+    <div class="slide " id="slide-6">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 7 of 13</span>
+          <span class="tag w3">Week 3 — Visualization</span>
+        </div>
+        <h2 class="slide-title">Pairplot</h2>
+        <p class="slide-desc">The distributions overlap. Tenure alone cannot tell us who will leave.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig7_pairplot.png" alt="Pairplot" />
+      </div>
+    </div>
+    <div class="slide " id="slide-7">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 8 of 13</span>
+          <span class="tag w3">Week 3 — Visualization</span>
+        </div>
+        <h2 class="slide-title">Senior & Payment Method</h2>
+        <p class="slide-desc">The share of customers who leave varies across payment methods and age groups.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig8_senior_payment_churn.png" alt="Senior & Payment Method" />
+      </div>
+    </div>
+    <div class="slide " id="slide-8">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 9 of 13</span>
+          <span class="tag w4">Week 4 — ML</span>
+        </div>
+        <h2 class="slide-title">Confusion Matrix</h2>
+        <p class="slide-desc">Logistic regression reached 79.39% accuracy on 1,407 test customers. It detected about 56% of departures.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig9_confusion_matrix.png" alt="Confusion Matrix" />
+      </div>
+    </div>
+    <div class="slide " id="slide-9">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 10 of 13</span>
+          <span class="tag w4">Week 4 — ML</span>
+        </div>
+        <h2 class="slide-title">Feature Importance</h2>
+        <p class="slide-desc">The bars show the magnitude of each standardised logistic regression coefficient.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig10_feature_importance.png" alt="Feature Importance" />
+      </div>
+    </div>
+    <div class="slide " id="slide-10">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 11 of 13</span>
+          <span class="tag w5">Week 5 — Clustering</span>
+        </div>
+        <h2 class="slide-title">K-Means Clustering</h2>
+        <p class="slide-desc">I grouped customers by tenure and monthly charges. The three groups are ordered by average tenure.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig11_kmeans_clustering.png" alt="K-Means Clustering" />
+      </div>
+    </div>
+    <div class="slide " id="slide-11">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 12 of 13</span>
+          <span class="tag w5">Week 5 — Clustering</span>
+        </div>
+        <h2 class="slide-title">Cluster Churn Rate</h2>
+        <p class="slide-desc">The shortest-tenure cluster had 47.7% churn, compared with 26.6% overall.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig12_cluster_churn_rate.png" alt="Cluster Churn Rate" />
+      </div>
+    </div>
+    <div class="slide " id="slide-12">
+      <div class="slide-header">
+        <div class="slide-meta">
+          <span class="slide-num">Figure 13 of 13</span>
+          <span class="tag w4">Week 4 — Model Comparison</span>
+        </div>
+        <h2 class="slide-title">Model Comparison</h2>
+        <p class="slide-desc">Logistic regression had the highest accuracy (79.39%) and churn F1 score (59.27%) on this split.</p>
+      </div>
+      <div class="slide-img-wrap">
+        <img src="figures/fig13_model_comparison.png" alt="Model Comparison" />
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="arrow-btn" onclick="prev()">&#8592;</button>
+      <div class="nav-dots"><button class="nav-dot active" onclick="goTo(0)" title="Churn Distribution"></button>
+<button class="nav-dot " onclick="goTo(1)" title="Tenure Analysis"></button>
+<button class="nav-dot " onclick="goTo(2)" title="Charges by Churn"></button>
+<button class="nav-dot " onclick="goTo(3)" title="Tenure vs Charges"></button>
+<button class="nav-dot " onclick="goTo(4)" title="Contract & Internet Type"></button>
+<button class="nav-dot " onclick="goTo(5)" title="Correlation Heatmap"></button>
+<button class="nav-dot " onclick="goTo(6)" title="Pairplot"></button>
+<button class="nav-dot " onclick="goTo(7)" title="Senior & Payment Method"></button>
+<button class="nav-dot " onclick="goTo(8)" title="Confusion Matrix"></button>
+<button class="nav-dot " onclick="goTo(9)" title="Feature Importance"></button>
+<button class="nav-dot " onclick="goTo(10)" title="K-Means Clustering"></button>
+<button class="nav-dot " onclick="goTo(11)" title="Cluster Churn Rate"></button>
+<button class="nav-dot " onclick="goTo(12)" title="Model Comparison"></button>
+</div>
+      <button class="arrow-btn" onclick="next()">&#8594;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let cur=0;const total=13;
+function goTo(n){
+  document.getElementById('slide-'+cur).classList.remove('active');
+  document.querySelectorAll('.nav-dot')[cur].classList.remove('active');
+  document.querySelectorAll('.sidebar-btn')[cur].classList.remove('active');
+  cur=(n+total)%total;
+  document.getElementById('slide-'+cur).classList.add('active');
+  document.querySelectorAll('.nav-dot')[cur].classList.add('active');
+  document.querySelectorAll('.sidebar-btn')[cur].classList.add('active');
+}
+function next(){goTo(cur+1)} function prev(){goTo(cur-1)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();});
+
+document.querySelectorAll('.slide-img-wrap img').forEach(img=>{
+  const parent=img.parentElement;
+  const link=document.createElement('a');link.href=img.src;link.className=parent.className;
+  link.target='_blank';link.rel='noopener';link.title='Open full-size chart';
+  link.appendChild(img);parent.replaceWith(link);
+});
+document.querySelectorAll('.arrow-btn').forEach((b,i)=>b.setAttribute('aria-label',i?'Next chart':'Previous chart'));
+</script>
+</body></html>
