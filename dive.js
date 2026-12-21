@@ -15,7 +15,8 @@ const projects=cards.map(card=>({
  name:card.querySelector('.project-open > strong').textContent,
  kind:Array.from(card.querySelectorAll('.meta span'),s=>s.textContent).join(' · '),
  stack:card.querySelector('.card-bottom span').textContent,
- repo:card.querySelector('.card-bottom a').href
+ repo:card.querySelector('.card-bottom a:not(.demo-link)').href,
+ demo:card.querySelector('.demo-link')?.href
 }));
 let maxX=0,pinned=false,active=0,points=[],span=0;
 function status(){
@@ -104,13 +105,16 @@ const modal=one('#case'), preview=one('#preview-content');
 let selected=0;
 function open(i){
  selected=i;
- const {id,name,kind,stack,repo}=projects[i];
+ const {id,name,kind,stack,repo,demo}=projects[i];
  one('#case-kind').textContent=kind;
  one('#case-name').textContent=name;
  one('#case-text').textContent=details[id];
  one('#tools-list').textContent=stack;
  one('#case-repo').href=repo;
- one('#placement-demo').hidden=id!=='placement';
+ const demoLink=one('#case-demo');
+ demoLink.hidden=!demo;
+ if(demo)demoLink.href=demo;
+ else demoLink.removeAttribute('href');
  one('#nutrition').hidden=id!=='nutri';
  preview.replaceChildren();
  if(id==='placement')placementTour();
