@@ -31,6 +31,7 @@ The LeetCode count is maintained by hand. Update both the displayed number and i
 The portfolio includes interactive previews. Each full Python project has its own repository.
 
 - [NutriTrack](https://github.com/jebrannnnn12413/NutriTrack)
+- [PlacementRadar](https://github.com/jebrannnnn12413/PlacementRadar) · [Try the interactive demo](https://jebrannnnn12413.github.io/PlacementRadar/)
 - [Customer Churn Prediction](https://github.com/jebrannnnn12413/Customer-Churn-Prediction)
 
 ## Credits

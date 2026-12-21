@@ -3,8 +3,20 @@
 const one=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const cap=(n,min,max)=>Math.min(max,Math.max(min,n));
-const projects=[["nutri","NutriTrack","AI & data","2026","A food diary that understands Hinglish, reads labels and tracks meals.","Python · Flask · SQLite","NutriTrack","I built a food diary that turns a sentence, a photo or a barcode into a meal you can review before saving."],["churn","Customer Churn Prediction","Machine learning","2026","Telecom customer retention","Python · Pandas · scikit-learn","Customer-Churn-Prediction","I used 7,032 telecom records to compare three classifiers and explore customers’ tenure and monthly bills. Of the customers in this sample, 1,869 left the service."]];
+// Cards determine the order. Stable keys keep links from other sections working.
+const details={
+ nutri: "I built a food diary that turns a sentence, a photo or a barcode into a meal you can review before saving.",
+ placement: "When I read a placement notice, I want to know if I qualify and how much time I have to prepare. I built PlacementRadar to pull those details from an email or PDF. Students can check the rules against the original notice, track applications and practise interviews.",
+ churn: "I used 7,032 telecom records to compare three classifiers and explore customers’ tenure and monthly bills. Of the customers in this sample, 1,869 left the service."
+};
 const track=one('.track'), rail=one('#work'), pin=one('.work-pin'), cards=all('.project');
+const projects=cards.map(card=>({
+ id:card.dataset.project,
+ name:card.querySelector('.project-open > strong').textContent,
+ kind:Array.from(card.querySelectorAll('.meta span'),s=>s.textContent).join(' · '),
+ stack:card.querySelector('.card-bottom span').textContent,
+ repo:card.querySelector('.card-bottom a').href
+}));
 let maxX=0,pinned=false,active=0,points=[],span=0;
 function status(){
  const left=track.scrollLeft;
@@ -92,21 +104,23 @@ const modal=one('#case'), preview=one('#preview-content');
 let selected=0;
 function open(i){
  selected=i;
- const [id,name,kind,year,,stack,slug,text]=projects[i];
- one('#case-kind').textContent=kind+' · '+year;
+ const {id,name,kind,stack,repo}=projects[i];
+ one('#case-kind').textContent=kind;
  one('#case-name').textContent=name;
- one('#case-text').textContent=text;
+ one('#case-text').textContent=details[id];
  one('#tools-list').textContent=stack;
- one('#case-repo').href='https://github.com/jebrannnnn12413/'+slug;
+ one('#case-repo').href=repo;
+ one('#placement-demo').hidden=id!=='placement';
  one('#nutrition').hidden=id!=='nutri';
  preview.replaceChildren();
+ if(id==='placement')placementTour();
  if(id==='churn')churnReport();
- one('.next-project').textContent='Next project · '+ projects[(i+1)%projects.length][1];
+ one('.next-project').textContent='Next project · '+ projects[(i+1)%projects.length].name;
  if(!modal.open)modal.showModal();
  one('#exit-case').focus({preventScroll:true});
  modal.scrollTop=0;
 }
-all('[data-open]').forEach(b=>b.onclick=()=>open(+b.dataset.open));
+all('[data-open]').forEach(b=>b.onclick=()=>open(projects.findIndex(p=>p.id===b.dataset.open)));
 one('#exit-case').onclick=()=>modal.close();
 one('.next-project').onclick=()=>open((selected+1)%projects.length);
 modal.addEventListener('click',e=>{
@@ -115,6 +129,32 @@ modal.addEventListener('click',e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()
  }
 });
+function placementTour(){
+ const screens=[
+  ['Overview','overview','The dashboard ranks open roles and puts application deadlines, assessments and interviews on one calendar.'],
+  ['Notice analysis','analyze','Paste a notice to check the role, deadline and academic requirements before saving it.'],
+  ['Skill lab','skills','Try Java and Excel together to see which roles match your skills without changing your profile.'],
+  ['Interview studio','studio','Practise a timed interview question, ask for a hint and review your answer.']
+ ];
+ preview.innerHTML=`<div class="choices" role="group" aria-label="PlacementRadar screens"></div>
+  <p class="explain" aria-live="polite"></p>
+  <a class="placement-shot" target="_blank" rel="noopener noreferrer"><img width="1440" height="942" alt=""></a>`;
+ const choices=preview.querySelector('.choices'), shot=preview.querySelector('.placement-shot');
+ screens.forEach(([label,key,copy])=>{
+  const button=document.createElement('button');
+  button.textContent=label;
+  button.type='button';
+  button.onclick=()=>{
+   for(const item of choices.children)item.setAttribute('aria-pressed',String(item===button));
+   preview.querySelector('.explain').textContent=copy;
+   shot.href='media/placement-'+key+'.png';
+   shot.firstElementChild.src=shot.href;
+   shot.firstElementChild.alt='Enlarge PlacementRadar '+label+' screenshot';
+  };
+  choices.append(button);
+ });
+ choices.firstElementChild.click();
+}
 function churnReport(){
  preview.innerHTML=`<a href="churn/index.html" class="report-link" target="_blank" rel="noopener noreferrer">Open the 13-chart dashboard ↗</a>
  <h3>How the models performed</h3><p>On the same 1,407 test customers, logistic regression scored highest for accuracy and F1. It identified about 56% of the customers who left.</p>

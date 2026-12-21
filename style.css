@@ -584,3 +584,11 @@ html.with-bubble:not(:has(dialog[open])) *{cursor:none!important}
  .model-table th:first-child{max-width:28vw}
 }
 
+
+/* PlacementRadar */
+.placement{background:linear-gradient(120deg,#d7ccff,#a9b7ff)}
+.placement img{width:min(87%,59svh);transform:translateY(9%) rotate(3deg);border-radius:10px;box-shadow:0 10px 30px #20176652}
+#placement-demo{background:#4945cb;color:white}
+#placement-demo:hover{background:#3632ad}
+.placement-shot{display:block;cursor:zoom-in}
+.placement-shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 8px 25px #1624481a}
