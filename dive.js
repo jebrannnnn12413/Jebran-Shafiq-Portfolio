@@ -14,6 +14,15 @@ const details={
   ],
   finding: ['Works without a key', 'The full app can search 7,785 USDA food records and calculate totals offline. Gemini is optional. The public demo uses sample data.']
  },
+ morphly: {
+  problem: 'Turning a scanned handout into study notes can mean switching between a converter, a chat window and the original PDF. I built Morphly AI to keep the files, notes and sources together.',
+  steps: [
+   ['File conversion', 'I paired a Next.js workspace with a Python FastAPI backend. Each conversion creates a new file so you can always go back to the original.', 'backend/app/converters/registry.py'],
+   ['Document search', 'I combined keyword matching with FAISS vector search to find relevant passages even when a question uses different wording.', 'backend/app/ai/retrieval.py'],
+   ['Cited answers', 'In the full app, I used retrieval-augmented generation (RAG) with Gemini or Ollama to answer questions from those passages. Each citation takes you back to the source.', 'backend/app/ai/answers.py']
+  ],
+  finding: ['Check an answer', 'The browser demo uses keyword search and quotes the source directly. Choose “Try sample” and click the citation beside 2,140 kWh to check the meter reading on page two.']
+ },
  placement: {
   problem: 'Students often have to reread a long recruitment email just to check whether they qualify. I built PlacementRadar to put the requirements, application deadline and next steps together for each role.',
   steps: [
@@ -166,7 +175,7 @@ function open(i){
  else demoLink.removeAttribute('href');
  one('#nutrition').hidden=id!=='nutri';
  preview.replaceChildren();
- if(id==='placement')placementTour();
+ if(id==='morphly'||id==='placement')screenTour(id,name);
  if(id==='churn')churnReport();
  one('.next-project').textContent='Next project · '+ projects[(i+1)%projects.length].name;
  if(!modal.open)modal.showModal();
@@ -182,17 +191,22 @@ modal.addEventListener('click',e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()
  }
 });
-function placementTour(){
- const screens=[
+function screenTour(id,name){
+ const screens=id==='morphly' ? [
+  ['Overview','landing','Drop in a file or choose a shortcut to convert a document, edit a PDF or resize an image.'],
+  ['Ask a PDF','workspace','Select a citation to see the page that supports the answer.'],
+  ['PDF Studio','pdf-studio','Reorder pages, duplicate one and rotate the copy before downloading the edited PDF.'],
+  ['Image Studio','image-studio','Drag the divider to compare the original and resized images before exporting to WebP, JPEG or PNG.']
+ ] : [
   ['Overview','overview','The dashboard ranks open roles and puts application deadlines, assessments and interviews on one calendar.'],
   ['Notice analysis','analyze','Paste a notice to check the role, deadline and academic requirements before saving it.'],
   ['Skill lab','skills','Try Java and Excel together to see which roles match your skills without changing your profile.'],
   ['Interview studio','studio','Practise a timed interview question, ask for a hint and review your answer.']
  ];
- preview.innerHTML=`<div class="choices" role="group" aria-label="PlacementRadar screens"></div>
+ preview.innerHTML=`<div class="choices" role="group" aria-label="${name} screens"></div>
   <p class="explain" aria-live="polite"></p>
-  <a class="placement-shot" target="_blank" rel="noopener noreferrer"><img width="1440" height="942" alt=""></a>`;
- const choices=preview.querySelector('.choices'), shot=preview.querySelector('.placement-shot');
+  <a class="project-shot" target="_blank" rel="noopener noreferrer"><img width="1440" height="942" alt=""></a>`;
+ const choices=preview.querySelector('.choices'), shot=preview.querySelector('.project-shot');
  screens.forEach(([label,key,copy])=>{
   const button=document.createElement('button');
   button.textContent=label;
@@ -200,9 +214,9 @@ function placementTour(){
   button.onclick=()=>{
    for(const item of choices.children)item.setAttribute('aria-pressed',String(item===button));
    preview.querySelector('.explain').textContent=copy;
-   shot.href='media/placement-'+key+'.png';
+   shot.href='media/'+id+'-'+key+'.png';
    shot.firstElementChild.src=shot.href;
-   shot.firstElementChild.alt='Enlarge PlacementRadar '+label+' screenshot';
+   shot.firstElementChild.alt='Enlarge '+name+' '+label+' screenshot';
   };
   choices.append(button);
  });

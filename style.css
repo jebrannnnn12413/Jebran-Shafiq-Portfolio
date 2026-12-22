@@ -592,12 +592,14 @@ html.with-bubble:not(:has(dialog[open])) *{cursor:none!important}
 
 
 /* PlacementRadar */
+.morphly{background:linear-gradient(125deg,#c0f9ec,#68d4cd)}
+.morphly img{width:min(87%,59svh);transform:translateY(8%) rotate(-2deg);border-radius:10px;box-shadow:0 10px 30px #07494752}
 .placement{background:linear-gradient(120deg,#d7ccff,#a9b7ff)}
 .placement img{width:min(87%,59svh);transform:translateY(9%) rotate(3deg);border-radius:10px;box-shadow:0 10px 30px #20176652}
 #case-demo{background:#4945cb;color:white}
 #case-demo:hover{background:#3632ad}
-.placement-shot{display:block;cursor:zoom-in}
-.placement-shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 8px 25px #1624481a}
+.project-shot{display:block;cursor:zoom-in}
+.project-shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 8px 25px #1624481a}
 
 /* Project case studies */
 #work .meta b{display:inline-flex;align-items:center;gap:.45em;font-weight:550;color:var(--yellow);white-space:nowrap}
