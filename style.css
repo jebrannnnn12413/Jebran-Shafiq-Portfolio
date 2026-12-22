@@ -598,3 +598,29 @@ html.with-bubble:not(:has(dialog[open])) *{cursor:none!important}
 #case-demo:hover{background:#3632ad}
 .placement-shot{display:block;cursor:zoom-in}
 .placement-shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 8px 25px #1624481a}
+
+/* Project case studies */
+#work .meta b{display:inline-flex;align-items:center;gap:.45em;font-weight:550;color:var(--yellow);white-space:nowrap}
+#work .meta b::after{content:"+";font-size:1.3em;line-height:1;transition:transform .25s}
+#work .project-open:hover .meta b::after{transform:rotate(90deg)}
+#case .case-links{margin:1.35rem 0 1.85rem}
+#case #tools-list{font:500 .89rem/1.5 var(--mono);color:#263e7c;opacity:1}
+#case #case-text{max-width:66ch;line-height:1.55}
+#case #build-title{margin:0 0 .8rem}
+#build-steps{list-style:none;padding:0;margin:0}
+#build-steps li{display:grid;grid-template-columns:23% 1fr;gap:1rem;padding:1rem 0;border-top:1px solid #142b5c33}
+#build-steps strong{font:700 1.13rem/1.4 var(--big);letter-spacing:-.02em}
+#case #build-steps p,#case .case-finding p{font-size:1rem;line-height:1.52;max-width:none}
+#build-steps a{display:block;width:fit-content;font:550 .92rem/1.6 Geist,sans-serif;letter-spacing:0;color:#3235b8;text-decoration:underline;text-underline-offset:3px}
+#build-steps a:hover{color:var(--ink)}
+.case-finding{margin:.4rem 0 1.8rem;padding:1.05rem 1.3rem;border-radius:16px;background:#102851;color:#f6f9ff}
+.case-finding strong{display:block;color:var(--yellow);font:700 1.2rem/1.25 var(--big);margin-bottom:.35rem}
+@media(max-width:640px){
+ #case h2{font-size:clamp(2rem,9.5vw,3rem);overflow-wrap:anywhere}
+ #case .case-links{gap:.75rem;margin:1.05rem 0 1.4rem}
+ #case .case-links .pill{padding:.8em .77em;font-size:.92rem;gap:.4em}
+ #build-steps strong{display:flex;align-items:center;justify-content:space-between;gap:.35rem}
+ #build-steps li{grid-template-columns:1fr;gap:.25rem;padding:.85rem 0}
+ .case-finding{padding:1rem}
+ #work .meta{flex-wrap:wrap;font-size:.78rem}
+}

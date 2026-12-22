@@ -5,15 +5,39 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const cap=(n,min,max)=>Math.min(max,Math.max(min,n));
 // Cards determine the order. Stable keys keep links from other sections working.
 const details={
- nutri: "I built a food diary that turns a sentence, a photo or a barcode into a meal you can review before saving.",
- placement: "When I read a placement notice, I want to know if I qualify and how much time I have to prepare. I built PlacementRadar to pull those details from an email or PDF. Students can check the rules against the original notice, track applications and practise interviews.",
- churn: "I used 7,032 telecom records to compare three classifiers and explore customers’ tenure and monthly bills. Of the customers in this sample, 1,869 left the service."
+ nutri: {
+  problem: 'Looking up every food separately makes logging a home-cooked meal tedious. I built a diary that turns “2 roti aur ek katori dal” into two editable entries in one step.',
+  steps: [
+   ['Meal entry', 'I wrote a Python parser for Hindi and English food names, quantities and household portions. The Flask app lets people correct each portion before saving it in SQLite.', 'services/quicklog.py'],
+   ['RAG chatbot', 'Python calculates diary totals. I added retrieval-augmented generation (RAG) so the chatbot can pull relevant nutrition notes and use Gemini to explain them with citations.', 'ai/coach.py'],
+   ['Search', 'I combined keyword search with MiniLM embeddings. Deep Search uses FAISS or NumPy to find related passages even when the wording differs.', 'ai/search.py']
+  ],
+  finding: ['Works without a key', 'The full app can search 7,785 USDA food records and calculate totals offline. Gemini is optional. The public demo uses sample data.']
+ },
+ placement: {
+  problem: 'Students often have to reread a long recruitment email just to check whether they qualify. I built PlacementRadar to put the requirements, application deadline and next steps together for each role.',
+  steps: [
+   ['Notice reader', 'My FastAPI backend reads PDFs with PyMuPDF and accepts pasted emails. Students check the extracted fields against the original notice in React.', 'backend/app/services/files.py'],
+   ['Eligibility', 'I wrote Python rules to compare degree, graduation year and grades with each role. Missing details trigger a verification flag so students know what to check.', 'backend/app/services/eligibility.py'],
+   ['AI assistant', 'I connected the optional Gemini chatbot to six Python tools. It can compare saved roles, find skill gaps and propose a reminder for the student to confirm.', 'backend/app/services/agent.py']
+  ],
+  finding: ['Try the skill simulator', 'In the demo, the student meets every skill requirement for one eligible role. Add Java and Excel in Skill Lab and that number rises to five. The saved profile stays unchanged.']
+ },
+ churn: {
+  problem: 'A retention team needs to spot customers who might leave. In my test set, predicting that everyone would stay gave 73.42% accuracy while missing every customer who left.',
+  steps: [
+   ['Data preparation', 'I used pandas to clean the IBM telecom dataset. I excluded 11 records with blank billing totals, leaving 7,032 customers for analysis.'],
+   ['Model testing', 'I compared three scikit-learn classifiers on the same stratified 80/20 split. I fitted the scaler on training data only to keep the test set independent.', 'churn_analysis.py'],
+   ['Segmentation', 'I used K-means to group customers by tenure and monthly charges, then built a 13-chart dashboard to explore the differences.']
+  ],
+  finding: ['What the score means', 'Logistic regression reached 79.39% accuracy but caught only about 56% of customers who left. That gap is why I reported churn F1 alongside accuracy.']
+ }
 };
 const track=one('.track'), rail=one('#work'), pin=one('.work-pin'), cards=all('.project');
 const projects=cards.map(card=>({
  id:card.dataset.project,
  name:card.querySelector('.project-open > strong').textContent,
- kind:Array.from(card.querySelectorAll('.meta span'),s=>s.textContent).join(' · '),
+ kind:card.querySelector('.meta span').textContent,
  stack:card.querySelector('.card-bottom span').textContent,
  repo:card.querySelector('.card-bottom a:not(.demo-link)').href,
  demo:card.querySelector('.demo-link')?.href
@@ -103,12 +127,37 @@ track.addEventListener('click',e=>{if(swallow){e.preventDefault();e.stopPropagat
 
 const modal=one('#case'), preview=one('#preview-content');
 let selected=0;
+function renderStudy({id,repo}){
+ const {problem,steps,finding}=details[id];
+ one('#case-text').textContent=problem;
+ one('#build-title').textContent=id==='churn'?'How I tested it':'How I built it';
+ one('#build-steps').replaceChildren(...steps.map(([label,copy,source])=>{
+  const row=document.createElement('li');
+  const title=document.createElement('strong');
+  title.textContent=label;
+  const body=document.createElement('p');
+  body.textContent=copy;
+  if(source){
+   const link=document.createElement('a');
+   link.href=repo+'/blob/main/'+source;
+   link.target='_blank';
+   link.rel='noopener noreferrer';
+   link.textContent='View code';
+   link.setAttribute('aria-label',label+' source code on GitHub');
+   title.append(link);
+  }
+  row.append(title,body);
+  return row;
+ }));
+ one('#finding-title').textContent=finding[0];
+ one('#finding-text').textContent=finding[1];
+}
 function open(i){
  selected=i;
  const {id,name,kind,stack,repo,demo}=projects[i];
  one('#case-kind').textContent=kind;
  one('#case-name').textContent=name;
- one('#case-text').textContent=details[id];
+ renderStudy(projects[i]);
  one('#tools-list').textContent=stack;
  one('#case-repo').href=repo;
  const demoLink=one('#case-demo');
@@ -160,15 +209,15 @@ function placementTour(){
  choices.firstElementChild.click();
 }
 function churnReport(){
- preview.innerHTML=`<a href="churn/index.html" class="report-link" target="_blank" rel="noopener noreferrer">Open the 13-chart dashboard ↗</a>
- <h3>How the models performed</h3><p>On the same 1,407 test customers, logistic regression scored highest for accuracy and F1. It identified about 56% of the customers who left.</p>
+ preview.innerHTML=`<a href="churn/index.html" class="report-link" target="_blank" rel="noopener noreferrer">Explore all 13 charts</a>
+ <h3>Results on 1,407 test customers</h3><p>F1 balances how many departing customers a model finds with how often its warnings are correct.</p>
  <table class="model-table"><thead><tr><th>Classifier</th><th>Accuracy</th><th>Churn F1</th></tr></thead><tbody>
  <tr><th>Logistic regression</th><td>79.39%</td><td>59.27%</td></tr>
  <tr><th>Decision tree</th><td>77.83%</td><td>55.17%</td></tr>
  <tr><th>K-nearest neighbors</th><td>74.84%</td><td>53.05%</td></tr>
  </tbody></table>
  <h3>Which group left most often?</h3>
- <p>I used K-means to group customers by tenure and monthly charges. Among customers in the shortest-tenure group, 47.7% left. The overall rate was 26.6%.</p>
+ <p>In the group with the shortest average tenure, 47.7% left, compared with 26.6% across the full sample.</p>
  <div class="choices"></div><a class="plot" target="_blank" rel="noopener noreferrer"><img alt=""></a>`;
  const plots=[['Churn by group','fig12_cluster_churn_rate','Churn rates in the short, mid and long tenure groups'],['Segments','fig11_kmeans_clustering','Three clusters based on monthly charges and tenure'],['Test predictions','fig9_confusion_matrix','Logistic regression predictions compared with actual churn']];
  const plot=one('.plot');
