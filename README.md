@@ -36,7 +36,3 @@ The portfolio includes interactive previews. Each full Python project has its ow
 - [Morphly AI](https://github.com/jebrannnnn12413/Morphly-AI) · [Try the interactive demo](https://jebrannnnn12413.github.io/Morphly-AI/)
 - [PlacementRadar](https://github.com/jebrannnnn12413/PlacementRadar) · [Try the interactive demo](https://jebrannnnn12413.github.io/PlacementRadar/)
 - [Customer Churn Prediction](https://github.com/jebrannnnn12413/Customer-Churn-Prediction)
-
-## Credits
-
-[Sunset at Dal Lake, Srinagar](https://commons.wikimedia.org/wiki/File:Sunset_at_Dal_Lake,_Srinagar.jpg) by Pradeepkjoshi, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Font licenses are included in the fonts directory.

@@ -352,6 +352,7 @@ section#work{display:block;position:relative;padding:0;min-height:0}
 .postcard:nth-child(2){left:34%;rotate:4deg;top:10%}
 .postcard:nth-child(3){left:63%;rotate:10deg}
 .postcard img,.postcard>span:first-child{width:100%;aspect-ratio:1.1;object-fit:cover;pointer-events:none;overflow:hidden;container-type:inline-size}
+.postcard img{object-position:95% center}
 .postcard>span:last-child{display:flex;align-items:center;justify-content:space-between;margin:.8em .4em .5em;font:750 clamp(1.1rem,2vw,1.7rem) var(--big);letter-spacing:-.035em}
 .cube-art,.study-art{display:grid;place-items:center;position:relative;background:#c9c6ff}
 .cube{width:37%;aspect-ratio:1;position:relative;transform-style:preserve-3d;transform:rotateX(-26deg) rotateY(36deg) rotateZ(6deg)}
@@ -360,8 +361,6 @@ section#work{display:block;position:relative;padding:0;min-height:0}
 .study-art{background:#ff7358;color:#ffe889;align-content:center}
 .study-art b{font:800 30cqw/1 var(--big);letter-spacing:-.06em}
 .study-art i{font:500 5cqw var(--mono);margin-top:6cqw}
-.credit{font-size:.82rem;opacity:.88;text-align:center}
-.credit a{text-decoration:underline;text-underline-offset:3px}
 #giant{isolation:isolate;overflow:hidden}
 .whale{position:absolute;width:105%;top:20%;left:0;color:#0107219c;z-index:-1;animation:passing 22s ease-in-out infinite alternate;opacity:.94}
 @keyframes passing{0%{transform:translate(23%,8%) rotate(8deg)}to{transform:translate(-28%,-7%) rotate(-12deg)}}
@@ -478,7 +477,7 @@ section#work{display:block;position:relative;padding:0;min-height:0}
  #places .pile{min-height:0;height:clamp(275px,86vw,450px);margin-top:2rem}
  .postcard{width:57%;padding:2%;left:1%;top:3%}.postcard:nth-child(2){left:21%;top:30%}.postcard:nth-child(3){left:43%;top:6%}
  .postcard>span:last-child{font-size:clamp(.88rem,3.8vw,1.35rem)}
- .credit{text-align:left}.critter:nth-child(4){left:72%}
+ .critter:nth-child(4){left:72%}
  .whale{width:170%;top:26%}
  #case .screen{margin-bottom:.45rem}
  #case .case-info{padding:1.15rem}#case .case-top{padding:.9rem 1.15rem}
