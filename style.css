@@ -226,7 +226,11 @@ section[tabindex="-1"]:focus{outline:none}
 .intro-copy h2 em{color:#283ac8;font-size:1.15em}
 .intro-copy p:not(.eyebrow){max-width:35ch;font-size:clamp(1rem,1.34vw,1.4rem);line-height:1.4;letter-spacing:-.018em}
 .intro-copy .actions{margin-top:1.25em}
-.intro-copy .source{text-decoration:underline;text-underline-offset:5px}
+.intro-copy .source{min-height:44px;gap:.32em;text-decoration:underline;text-underline-offset:5px}
+.intro-copy .source svg{width:1em;height:1em}
+.email-shortcut{display:grid;place-items:center;border:1.5px solid currentColor;border-radius:50%;width:44px;height:44px;font-size:1rem;transition:background .25s,color .25s}
+.email-shortcut:hover{background:var(--ink);color:white;border-color:var(--ink)}
+@media (max-width:360px){#surface .actions{gap:.7rem}}
 #surface{--line:79%}
 .links{gap:1.03svh}
 .links a{font-size:clamp(1.9rem,min(4.7vw,5.8svh),4rem)}
