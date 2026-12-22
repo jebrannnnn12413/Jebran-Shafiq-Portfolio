@@ -1,125 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f1dbe0">
-  <meta name="description" content="Jebran Shafiq’s resume, including software engineering and machine learning projects, technical skills, education and contact information.">
-  <title>Resume · Jebran Shafiq</title>
-  <link rel="icon" href="wave.svg">
-  <link rel="stylesheet" href="resume.css">
+  <meta http-equiv="refresh" content="0; url=Jebran_Shafiq_Resume.pdf">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jebran Shafiq | Classic CV</title>
 </head>
 <body>
-  <nav aria-label="Resume actions">
-    <div class="toolbar">
-      <a href="index.html" class="back">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-        Portfolio
-      </a>
-      <a href="Jebran_Shafiq_Resume.pdf" target="_blank" rel="noopener" aria-label="Open original PDF in a new tab">
-        Open PDF
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-      </a>
-      <a class="download" href="Jebran_Shafiq_Resume.pdf" download="Jebran_Shafiq_Resume.pdf">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-        Download PDF
-      </a>
-    </div>
-  </nav>
-  <main>
-    <header>
-      <h1>Jebran <em>Shafiq</em></h1>
-      <address>
-        <a href="tel:+919103774394">+91 91037 74394</a>
-        <a href="mailto:jebranshafiq04@gmail.com">jebranshafiq04@gmail.com</a>
-        <a href="https://www.linkedin.com/in/jebran-shafiq/">LinkedIn</a>
-        <a href="https://github.com/jebrannnnn12413">GitHub</a>
-        <a href="index.html">Portfolio</a>
-      </address>
-    </header>
-
-    <section>
-      <h2>Education</h2>
-      <div class="row"><h3>Lovely Professional University</h3><span>Expected July 2027</span></div>
-      <div class="row detail"><span>Bachelor of Computer Applications (BCA), Data Science elective</span><span>Phagwara, Punjab</span></div>
-      <div class="row"><h3>Delhi Public School, Budgam</h3><span>2023</span></div>
-      <p class="detail">Class XII (Senior Secondary)</p>
-    </section>
-
-    <section>
-      <h2>Technical Projects</h2>
-      <article>
-        <div class="row"><h3>Morphly AI</h3><time datetime="2026">2026</time></div>
-        <div class="stack">
-          <em>Python, FastAPI, Next.js, FAISS, Redis</em>
-          <a href="https://github.com/jebrannnnn12413/Morphly-AI" aria-label="Morphly AI code on GitHub">Code</a>
-          <a href="https://jebrannnnn12413.github.io/Morphly-AI/" aria-label="Morphly AI live demo">Live demo</a>
-        </div>
-        <ul>
-          <li>Implemented retrieval-augmented generation (RAG) for a PDF assistant. Combined FAISS cosine similarity with keyword coverage to select up to six passages per question for Gemini or Ollama.</li>
-          <li>Integrated Tesseract OCR for scanned documents and linked each citation to its source page. The correct page ranked first for all six queries on a three-page test PDF.</li>
-          <li>Offloaded file conversions to Redis-backed RQ workers so users could track and retry jobs. All 54 backend tests passed.</li>
-        </ul>
-      </article>
-      <article>
-        <div class="row"><h3>NutriTrack</h3><time datetime="2026">2026</time></div>
-        <div class="stack">
-          <em>Python, Flask, SQLite, PyTorch, scikit-learn</em>
-          <a href="https://github.com/jebrannnnn12413/NutriTrack" aria-label="NutriTrack code on GitHub">Code</a>
-          <a href="https://nutritrack.genuinecomet512.chatgpt.site/" aria-label="NutriTrack live demo">Live demo</a>
-        </div>
-        <ul>
-          <li>Developed a Flask food diary with Hinglish meal parsing and offline search across 7,785 USDA food records.</li>
-          <li>Extracted 768-dimensional embeddings from 240 training photos with a frozen Vision Transformer. Trained a logistic regression classifier to recognise 15 Indian dishes.</li>
-          <li>Achieved 63.8% top-1 and 92.4% top-3 accuracy on 105 held-out photos. Used score and margin thresholds to flag 41 photos for manual review, reducing incorrect first suggestions from 38 to 12.</li>
-        </ul>
-      </article>
-      <article>
-        <div class="row"><h3>PlacementRadar</h3><time datetime="2026">2026</time></div>
-        <div class="stack">
-          <em>React, Python, FastAPI, SQLAlchemy, PostgreSQL</em>
-          <a href="https://github.com/jebrannnnn12413/PlacementRadar" aria-label="PlacementRadar code on GitHub">Code</a>
-          <a href="https://jebrannnnn12413.github.io/PlacementRadar/#/skills" aria-label="PlacementRadar live demo">Live demo</a>
-        </div>
-        <ul>
-          <li>Built a FastAPI service to extract deadlines and eligibility rules from campus job notices. Added a review step for missing degree requirements and incompatible grading scales to prevent false rejections.</li>
-          <li>Implemented a bitmask search to rank up to 575 skill combinations. In a simulation, adding the recommended pair of Java and Excel increased the number of eligible roles with a full skill match from 1 to 5.</li>
-          <li>Verified eligibility checks, duplicate detection and account isolation. All 35 backend tests passed on both SQLite and PostgreSQL, and all 9 frontend tests passed.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section>
-      <h2>Technical Skills</h2>
-      <dl>
-        <dt>Languages</dt><dd>Python, C++, SQL, JavaScript, R</dd>
-        <dt>Web Development</dt><dd>React, Next.js, FastAPI, Flask, REST APIs</dd>
-        <dt>Data Science</dt><dd>pandas, NumPy, exploratory data analysis, Matplotlib, Seaborn</dd>
-        <dt>Machine Learning</dt><dd>scikit-learn, logistic regression, image classification, vector search, RAG</dd>
-        <dt>Databases &amp; Tools</dt><dd>PostgreSQL, SQLite, Redis, SQLAlchemy, Git, pytest</dd>
-        <dt>Coursework</dt><dd>Data Structures and Algorithms (DSA), Object-Oriented Programming (OOP), System Design, Operating Systems (OS), Computer Networks, Database Management Systems (DBMS)</dd>
-      </dl>
-    </section>
-
-    <section>
-      <h2>Achievements</h2>
-      <p><strong><a href="https://leetcode.com/u/jebranshafiq/">LeetCode Contests</a></strong> · Ranked in the top 8% overall after three contests with a rating of 1,700.</p>
-      <p><strong>LeetCode Problem Solving</strong> · Solved 215+ problems and published <a href="https://github.com/jebrannnnn12413/DSA">165 C++ solutions</a> on GitHub.</p>
-    </section>
-
-    <section>
-      <h2>Certifications</h2>
-      <p class="row"><span><strong>Data Science with Python</strong> · Certificate of Merit, Grade A, Lovely Professional University</span><time datetime="2026-08">Aug 2026</time></p>
-      <p class="row"><span><strong>Python Programming</strong> · Cisco Networking Academy</span><time datetime="2025-06">Jun 2025</time></p>
-      <p class="row"><span><strong>C++ Programming</strong> · Infosys Springboard</span><time datetime="2025-03">Mar 2025</time></p>
-    </section>
-
-    <section>
-      <h2>Community Experience</h2>
-      <div class="row"><h3>Hope Disability Centre</h3><span>Jul 2025 – Aug 2025</span></div>
-      <p class="detail">Community Development Project</p>
-      <p>Led a session for parents and community members on inclusive education for children with disabilities.</p>
-    </section>
-  </main>
+  <a href="Jebran_Shafiq_Resume.pdf">Open CV (PDF)</a>
+  <a href="Jebran_Shafiq_Resume.pdf" download="Jebran_Shafiq_CV_Classic.pdf">Download CV</a>
 </body>
 </html>

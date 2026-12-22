@@ -15,8 +15,8 @@ The website uses plain HTML, CSS and JavaScript. No installation or build step i
 | File or folder | What to change |
 | --- | --- |
 | `index.html` | Introduction, project cards, education, coding stats and contact links |
-| `resume.html` and `resume.css` | Mobile-friendly resume and its layout |
-| `Jebran_Shafiq_Resume.pdf` | Original resume for the Open PDF and Download PDF links |
+| `resume.html` | Redirects existing links to the Classic CV |
+| `Jebran_Shafiq_Resume.pdf` | Classic CV for the Resume and Download CV links |
 | `style.css` and `current.css` | Layout, typography, responsive styles and effects |
 | `main.js` | Navigation and project gallery |
 | `ocean.js` and `current.js` | Ocean scene and motion effects |
@@ -26,7 +26,7 @@ The website uses plain HTML, CSS and JavaScript. No installation or build step i
 | `fonts/` | Web fonts and their licenses |
 | `churn/` | Standalone report and all 13 figures |
 
-Keep the text in `resume.html` in sync with the PDF when updating the resume. The LeetCode count is maintained by hand. Update both the displayed number and its `data-stat` attribute in `index.html`.
+Replace `Jebran_Shafiq_Resume.pdf` with the new PDF under the same filename to update the resume everywhere. The LeetCode count is maintained by hand. Update both the displayed number and its `data-stat` attribute in `index.html`.
 
 ## Featured projects
 
